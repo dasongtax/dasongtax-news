@@ -1,6 +1,65 @@
 {
   "runs": [
     {
+      "checkup": "2026-11-25-employment-credit-youth-deeming-2025",
+      "date": "2026-11-25",
+      "doc": "https://claude.ai/artifact/DygQpQQNgDsdWi7TYwnVRm",
+      "keywords": [
+        "통합고용세액공제 2026 개편",
+        "청년 간주 부칙",
+        "근로기간 1년 미만 제외",
+        "종전 규정 경과조치",
+        "경정청구"
+      ],
+      "note": "GitHub 저장소 접근 도구 없음 — 대기함만 저장",
+      "tags": [
+        "조특법",
+        "법인세",
+        "종합소득세",
+        "국세기본법"
+      ],
+      "theme": "통합고용세액공제(조특법 §29의8) 상시근로자 산정·청년 범위 — 2026 개편 전환기"
+    },
+    {
+      "checkup": "2026-11-24-inheritance-installment-interest",
+      "date": "2026-11-24",
+      "doc": "https://claude.ai/artifact/DygQpQQNgDsdWi7TYwnVRm",
+      "keywords": [
+        "연부연납 가산금",
+        "가산율 구간적용",
+        "감액결정 가산금 재계산",
+        "신고세액공제",
+        "증여세액공제 차감",
+        "경정청구"
+      ],
+      "tags": [
+        "상속세",
+        "증여세",
+        "국세기본법"
+      ],
+      "theme": "상속세 연부연납(가산금·가산율)·신고세액공제"
+    },
+    {
+      "checkup": "2026-11-23-family-business-gift-5yr-aftercare",
+      "date": "2026-11-23",
+      "doc": "https://claude.ai/artifact/DygQpQQNgDsdWi7TYwnVRm",
+      "keywords": [
+        "가업승계 증여세 과세특례",
+        "사후관리기간 5년 부칙",
+        "가업자산상당액",
+        "과다보유현금 200%",
+        "창업자금 특례신청 기한"
+      ],
+      "note": "2026-11-24 누적 문서 기준 보충 기록(당일 저장소 반영 실패). 검토안내는 누적 문서 G1 내용으로 재작성",
+      "tags": [
+        "증여세",
+        "상속세",
+        "조특법",
+        "국세기본법"
+      ],
+      "theme": "창업자금(조특법 §30의5)·가업승계 주식(§30의6) 증여세 과세특례 — 소규모 가족법인"
+    },
+    {
       "date": "2026-11-20",
       "theme": "가족 간 저가양수·고가양도 증여(상증법 제35조) 시가 판단",
       "tags": [
