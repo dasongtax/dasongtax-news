@@ -1,4 +1,20 @@
+# 다송세무회계 홈페이지: 검색엔진과 AI 검색·답변 서비스의 수집을 모두 허용합니다.
 User-agent: *
+Allow: /
+
+# 주요 AI 검색·답변 수집기 (명시적 허용)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Yeti
+User-agent: Applebot
 Allow: /
 
 Sitemap: https://dasongtax.co.kr/sitemap.xml

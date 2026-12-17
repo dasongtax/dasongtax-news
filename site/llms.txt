@@ -1,0 +1,41 @@
+# 다송세무회계 (송원근 세무사)
+
+> 서울 송파구 문정동(법원로 92 파트너스1, 1동 5층 512호, 서울동부지방법원 맞은편)에 있는 세무사 사무소입니다. 대표 송원근 세무사(제54회 세무사시험 합격)가 양도소득세·상속세·증여세 신고, 개인사업자·법인 세무기장, 경정청구, 법인전환을 직접 상담하고 처리합니다. 전화 02-2039-0481, 평일 09:00~18:00, 네이버 예약 가능.
+
+## 사무소 정보
+- 상호: 다송세무회계 / 대표 세무사: 송원근 / 사업자등록번호: 841-19-01493
+- 주소: 서울특별시 송파구 법원로 92 파트너스1, 1동 5층 512호 (문정역 3번 출구 도보 7분)
+- 전화: 02-2039-0481 / 상담 예약: https://booking.naver.com/booking/6/bizes/703279
+- 약력: 참세무법인 송파지점, 정일세무법인, 세무법인민화를 거쳐 다송세무회계 대표 세무사
+- 채널: 네이버 블로그 https://blog.naver.com/taxkeun , 유튜브 https://www.youtube.com/@%EB%8B%A4%EC%86%A1%EC%84%B8%EB%AC%B4%ED%9A%8C%EA%B3%84
+
+## 전문 세금분야 업무
+- [양도소득세](https://dasongtax.co.kr/services/capital-gains-tax): 송파구 문정동 다송세무회계 송원근 세무사의 양도소득세 상담. 1세대 1주택·일시적 2주택 비과세, 다주택 중과, 장기보유특별공제, 입주권·분양권, 예정신고까지 직접 검토합니다.
+- [상속세·증여세](https://dasongtax.co.kr/services/inheritance-gift-tax): 송파구 문정동 다송세무회계 송원근 세무사의 상속세·증여세 상담. 상속재산 평가, 배우자·일괄공제, 10년 합산, 자녀·배우자 증여, 혼인·출산공제, 부담부증여, 입주권 증여를 직접 검토합니다.
+- [개인·법인 세무기장](https://dasongtax.co.kr/services/bookkeeping): 송파구 문정동 다송세무회계 송원근 세무사의 개인사업자·법인 세무기장. 부가가치세·종합소득세·법인세 신고, 원천세·4대보험, 성실신고확인, 경정청구, 법인전환을 직접 맡습니다.
+- [경정청구(세금 환급)](https://dasongtax.co.kr/services/tax-refund-claim): 송파구 문정동 다송세무회계 송원근 세무사의 경정청구 검토. 고용·투자 세액공제, 창업감면, 양도세 필요경비, 증여세·상속세, 취득세·재산세까지 최근 5년 신고에서 빠진 공제·감면을 찾아 청구합니다.
+
+## 세금 계산기
+- [양도소득세 계산기](https://dasongtax.co.kr/yangdo)
+- [증여세 계산기](https://dasongtax.co.kr/gift)
+- [재산세 계산기](https://dasongtax.co.kr/property)
+- [종합부동산세 계산기](https://dasongtax.co.kr/jongbu)
+
+## 이런 분은 검토해 보세요 (세법 조문·판례 기반 환급·혜택 안내)
+- [전체 목록](https://dasongtax.co.kr/checkups/)
+- [상가를 '포괄양도양수'로 사고팔았는데 부가가치세 문제가 생기셨나요?](https://dasongtax.co.kr/checkups/2026-12-11-commercial-lease-transfer-vat) (부가세, 2026-12-11)
+- [매수인이 건물을 헐 상가·구옥을 2022년 2월 이후 파셨나요? 건물분 부가세를 다시 확인해 보세요](https://dasongtax.co.kr/checkups/2026-12-10-demolition-building-vat-claim) (부가세, 2026-12-10)
+- [미용 시술과 보험 진료를 함께 하는 병의원, 부가세 매입세액을 덜 공제받지 않았나요?](https://dasongtax.co.kr/checkups/2026-12-09-clinic-common-input-vat) (부가세, 2026-12-09)
+- [가족법인과 부동산을 사고팔았는데, 같은 단지 시세 기준으로 세금을 더 내라는 통지를 받으셨나요?](https://dasongtax.co.kr/checkups/2026-12-08-family-corp-property-market-value) (양도소득세·법인세, 2026-12-08)
+- [사업용 승용차 감가상각비를 장부에 넣지 않으셨나요?](https://dasongtax.co.kr/checkups/2026-12-07-vehicle-depreciation-claim) (종합소득세·법인세, 2026-12-07)
+- [법인전환 후 양도세 신고를 놓쳐 이월과세가 배제된다는 안내를 받으셨나요?](https://dasongtax.co.kr/checkups/2026-12-04-incorporation-carryover-late-filing) (양도소득세(조특법), 2026-12-04)
+- [성실신고확인을 받는 개인사업자, 병원비·학비·월세 세액공제도 받으셨나요?](https://dasongtax.co.kr/checkups/2026-12-03-sincere-filer-medical-education-credit) (종합소득세(조특법), 2026-12-03)
+- [2024년 이전에 창업한 중소기업, 창업감면을 받는 해에 고용세액공제도 받으셨나요?](https://dasongtax.co.kr/checkups/2026-12-02-startup-relief-employment-credit) (법인세·종합소득세(조특법), 2026-12-02)
+- [2024년에 기계·설비를 산 중소기업·개인사업자, 투자세액공제를 12%로 받으셨나요?](https://dasongtax.co.kr/checkups/2026-11-30-investment-credit-2024-temporary) (법인세·종합소득세(조특법), 2026-11-30)
+- [2025년에 채용한 34세 직원, 통합고용세액공제에서 청년으로 제대로 반영됐나요?](https://dasongtax.co.kr/checkups/2026-11-25-employment-credit-youth-deeming-2025) (법인세·종합소득세(조특법), 2026-11-25)
+- [상속세를 나눠 내던 중 세금이 줄어드셨나요? 연부연납 가산금도 다시 계산됐는지 확인해 보세요](https://dasongtax.co.kr/checkups/2026-11-24-inheritance-installment-interest) (상속세, 2026-11-24)
+- [가업승계 증여세 특례를 받고, 증여 5년이 지난 뒤 추징세를 내셨나요?](https://dasongtax.co.kr/checkups/2026-11-23-family-business-gift-5yr-aftercare) (증여세, 2026-11-23)
+- [가족에게 시세보다 싸게 산 부동산·주식을 팔았나요? 양도세 취득가액을 다시 확인해 볼 수 있습니다](https://dasongtax.co.kr/checkups/2026-11-20-low-price-family-purchase) (양도세, 2026-11-20)
+- [부동산·주식을 증여했는데 되돌리고 싶다면? 신고기한 안에 돌려받으면 증여세가 없던 일이 될 수 있습니다](https://dasongtax.co.kr/checkups/2026-11-19-gift-return) (증여세, 2026-11-19)
+- [집·땅 팔 때 쓴 공사비·중개수수료, 양도세 신고에서 빠지지 않았나요?](https://dasongtax.co.kr/checkups/2026-11-19-cgt-expenses) (양도소득세, 2026-11-19)
+- [녹지·개발제한구역 농지에서 직접 농사짓는 분, 재산세 과세 구분 확인해 보셨나요?](https://dasongtax.co.kr/checkups/2026-11-19-farmland-separate) (재산세·종합부동산세, 2026-11-19)

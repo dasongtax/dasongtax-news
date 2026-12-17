@@ -264,7 +264,38 @@ def main():
     add = "".join(f"  <url><loc>{BASE}/services/{p['slug']}</loc><lastmod>2026-12-17</lastmod></url>\n" for p in PAGES)
     t = t.replace("  <url><loc>https://dasongtax.co.kr/yangdo</loc>", add + "  <url><loc>https://dasongtax.co.kr/yangdo</loc>", 1)
     open(sm, "w", encoding="utf-8").write(t)
-    print(f"built {len(PAGES)} service pages")
+    write_llms()
+    print(f"built {len(PAGES)} service pages + llms.txt")
+
+
+def write_llms():
+    """AI 답변 서비스가 사이트 개요를 빨리 읽도록 site/llms.txt를 만든다."""
+    d = json.load(open(os.path.join(SITE, "..", "news.json"), encoding="utf-8"))
+    ck = sorted(d.get("checkups", []), key=lambda i: i["date"], reverse=True)
+    B = BASE
+    L = f"""# 다송세무회계 (송원근 세무사)
+
+> 서울 송파구 문정동(법원로 92 파트너스1, 1동 5층 512호, 서울동부지방법원 맞은편)에 있는 세무사 사무소입니다. 대표 송원근 세무사(제54회 세무사시험 합격)가 양도소득세·상속세·증여세 신고, 개인사업자·법인 세무기장, 경정청구, 법인전환을 직접 상담하고 처리합니다. 전화 02-2039-0481, 평일 09:00~18:00, 네이버 예약 가능.
+
+## 사무소 정보
+- 상호: 다송세무회계 / 대표 세무사: 송원근 / 사업자등록번호: 841-19-01493
+- 주소: 서울특별시 송파구 법원로 92 파트너스1, 1동 5층 512호 (문정역 3번 출구 도보 7분)
+- 전화: 02-2039-0481 / 상담 예약: https://booking.naver.com/booking/6/bizes/703279
+- 약력: 참세무법인 송파지점, 정일세무법인, 세무법인민화를 거쳐 다송세무회계 대표 세무사
+- 채널: 네이버 블로그 https://blog.naver.com/taxkeun , 유튜브 {CHANNEL}
+
+## 전문 세금분야 업무
+""" + "".join(f"- [{p['short']}]({B}/services/{p['slug']}): {p['desc']}\n" for p in PAGES) + f"""
+## 세금 계산기
+- [양도소득세 계산기]({B}/yangdo)
+- [증여세 계산기]({B}/gift)
+- [재산세 계산기]({B}/property)
+- [종합부동산세 계산기]({B}/jongbu)
+
+## 이런 분은 검토해 보세요 (세법 조문·판례 기반 환급·혜택 안내)
+- [전체 목록]({B}/checkups/)
+""" + "".join(f"- [{c['title']}]({B}/checkups/{c['id']}) ({c.get('tax')}, {c['date']})\n" for c in ck)
+    open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8").write(L)
 
 
 if __name__ == "__main__":

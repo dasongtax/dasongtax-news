@@ -43,8 +43,23 @@
   "areaServed": ["송파구", "문정동", "서울특별시"],
   "founder": {
     "@type": "Person",
+    "@id": "https://dasongtax.co.kr/#songwonkeun",
     "name": "송원근",
-    "jobTitle": "세무사"
+    "jobTitle": "세무사",
+    "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "세무사 자격", "name": "제54회 세무사시험 합격"},
+    "alumniOf": [{"@type": "CollegeOrUniversity", "name": "건국대학교"}],
+    "worksFor": {"@id": "https://dasongtax.co.kr/#office"}
+  },
+  "hasMap": "https://map.naver.com/p/search/%EB%8B%A4%EC%86%A1%EC%84%B8%EB%AC%B4%ED%9A%8C%EA%B3%84%20%EC%86%A1%EC%9B%90%EA%B7%BC%20%EC%84%B8%EB%AC%B4%EC%82%AC",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "전문 세금분야 업무",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "양도소득세 상담·신고", "url": "https://dasongtax.co.kr/services/capital-gains-tax"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "상속세·증여세 상담·신고", "url": "https://dasongtax.co.kr/services/inheritance-gift-tax"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "개인·법인 세무기장", "url": "https://dasongtax.co.kr/services/bookkeeping"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "경정청구(세금 환급) 검토", "url": "https://dasongtax.co.kr/services/tax-refund-claim"}}
+    ]
   },
   "knowsAbout": ["양도소득세", "경정청구", "상속세", "증여세", "법인세", "부가가치세", "종합소득세", "세무기장", "법인전환"],
   "sameAs": ["https://blog.naver.com/taxkeun", "https://pf.kakao.com/_hgJib", "https://www.youtube.com/@%EB%8B%A4%EC%86%A1%EC%84%B8%EB%AC%B4%ED%9A%8C%EA%B3%84"]
@@ -497,14 +512,14 @@ footer .note{margin-top:16px;color:#8597B3}
     <div class="news-grid">
       <div>
         <h3 class="col-title">판례·심판례</h3>
-        <ol class="cases" id="cases"><li class="empty">불러오는 중입니다.</li></ol>
+        <ol class="cases" id="cases"><li><div class="badge"><span class="court">대법원</span><span class="md">11.26</span><span class="yr">2026</span></div><div><h4><a href="https://www.scourt.go.kr/portal/news/NewsViewAction.work?seqnum=11432&amp;gubun=4&amp;type=5" target="_blank" rel="noopener">[판례] 전환주식을 시가대로 발행했다면 전환 후 주가가 올라도 상증법 제39조 저가발행 증여 과세는 할 수 없다</a></h4><p>전환주식 발행 뒤 전환으로 받은 주식의 가치가 크게 오르자 과세관청이 증자에 따른 이익의 증여로 보아 증여세를 부과했습니다. 대법원은 해당 규정이 전환주식 자체를 발행 당시 시가보다 낮게 발행한 경우에만 적용되고, 전환 후 주식 시가로 판단할 수 없으며 문언을 넘어 확장해석할 수 없다고 보아 원심을 파기했습니다.</p><div class="point"><b>실무 포인트</b> 가족법인이 전환주식(전환우선주 등)을 발행할 때는 발행 당시 전환주식 자체의 시가 평가 근거를 남겨 두는 것이 중요합니다.</div><div class="meta">증여세 | 2026두31318 | 파기환송</div></div></li><li><div class="badge"><span class="court">대법원</span><span class="md">11.26</span><span class="yr">2026</span></div><div><h4><a href="https://www.scourt.go.kr/portal/news/NewsViewAction.work?seqnum=11431&amp;gubun=4&amp;type=5" target="_blank" rel="noopener">[판례] 실지거래가액을 확인할 장부·증빙이 있으면 양도세 취득가액을 환산취득가액으로 정할 수 없다</a></h4><p>여러 필지를 일괄 양도한 납세자에 대해 일부 토지의 취득가액을 환산취득가액으로 산정한 처분이 다투어졌습니다. 대법원은 실지조사가 가능한 장부나 증명서류가 있으면 추계로 취득가액을 정할 수 없고, 매도인에게 지급한 금액에서 다른 토지 대금을 뺀 금액으로 실지거래가액을 더 살폈어야 한다며 원심을 파기했습니다.</p><div class="point"><b>실무 포인트</b> 토지를 여러 필지로 묶어 사고팔았다면 필지별 대금 지급 내역과 계약서를 보관해 실지거래가액을 입증할 수 있게 해 두어야 합니다.</div><div class="meta">양도소득세 | 2026두31250 | 파기환송</div></div></li><li><div class="badge"><span class="court">대법원</span><span class="md">11.26</span><span class="yr">2026</span></div><div><h4><a href="https://www.scourt.go.kr/portal/news/NewsViewAction.work?seqnum=11430&amp;gubun=4&amp;type=5" target="_blank" rel="noopener">[판례] 자산 양도 시 손금인 &#x27;장부가액&#x27;은 세법상 정당하게 계상돼야 할 금액이며, 대표자 인출금은 회수 전제 여부로 사외유출을 판단한다</a></h4><p>법인이 토지 취득가액을 취득 연도에 비용 처리한 뒤 양도 후 같은 금액을 대표이사 가수금으로 계상해 인출한 사건입니다. 대법원은 양도 당시 장부가액은 실제 계상액이 아니라 세법상 정당하게 계상돼야 할 금액이고, 대표자 인출금의 사외유출은 회수를 전제로 했는지를 지위·경위·회계처리 등으로 종합 판단해야 한다고 보았습니다.</p><div class="point"><b>실무 포인트</b> 과거 연도의 잘못된 비용처리나 대표자 가수금·가지급금 정리는 양도 시점의 손금과 상여 처분에 영향을 주므로 미리 정리해 두어야 합니다.</div><div class="meta">법인세 | 2026두30814 | 파기환송(일부)</div></div></li><li><div class="badge"><span class="court">대법원</span><span class="md">10.30</span><span class="yr">2026</span></div><div><h4><a href="https://www.scourt.go.kr/portal/news/NewsViewAction.work?seqnum=11387&amp;gubun=4&amp;type=5" target="_blank" rel="noopener">[판례] 분할합병 의제배당 계산 시 분할법인 주식 취득가액은 등기일 현재 자기자본 감소비율로 안분한다</a></h4><p>분할법인의 투자사업 부문이 다른 법인에 분할합병되어 주주인 원고가 분할신주를 받았고, 의제배당을 계산하며 종전 주식 취득가액을 분할합병등기일 현재 자기자본 감소비율로 안분해 신고했습니다. 원고는 분할합병계약상 분할비율로 안분해야 한다며 경정청구를 했으나 거부되었고, 대법원은 등기일 기준 자기자본(순자산) 감소비율을 적용해야 한다고 본 원심을 유지했습니다.</p><div class="point"><b>실무 포인트</b> 인적분할·분할합병으로 신주를 받는 주주는 계약상 분할비율이 아니라 등기일 현재 분할법인의 자기자본 감소비율로 의제배당을 계산해 두어야 합니다.</div><div class="meta">종합소득세(의제배당) | 2026두31230 | 상고기각(납세자 패소)</div></div></li></ol>
       </div>
       <div>
         <h3 class="col-title">최근 세무 뉴스</h3>
-        <ol class="headlines" id="headlines"><li class="empty">불러오는 중입니다.</li></ol>
+        <ol class="headlines" id="headlines"><li><a href="https://www.tfmedia.co.kr/news/article.html?no=209669" target="_blank" rel="noopener">국세청, 외국계 &#x27;한국다우케미칼&#x27; 비정기 세무조사…역외거래·이전가격 정조준?</a><span class="src">조세금융신문 12.11 13:27</span></li><li><a href="https://www.sejungilbo.com/news/articleView.html?idxno=61531" target="_blank" rel="noopener">감사원 &quot;교회 내 전도사 사택, 취득세 면제 대상 아니다&quot;</a><span class="src">세정일보 12.11 09:57</span></li><li><a href="https://www.taxtimes.co.kr/news/article.html?no=278175" target="_blank" rel="noopener">어려웠던 손택스, &#x27;홈택스 앱&#x27;으로 전면 개편됐다</a><span class="src">한국세정신문 12.10 12:00</span></li><li><a href="https://www.sejungilbo.com/news/articleView.html?idxno=61518" target="_blank" rel="noopener">국세수입 101조원 급증에 나라살림 적자 폭 72조원 줄었다</a><span class="src">세정일보 12.10 11:00</span></li><li><a href="https://www.sejungilbo.com/news/articleView.html?idxno=61502" target="_blank" rel="noopener">국세청, 이의신청 결정서 공개 확대…5억원서 1억원 이상으로</a><span class="src">세정일보 12.09 13:04</span></li><li><a href="https://www.taxtimes.co.kr/news/article.html?no=278164" target="_blank" rel="noopener">안덕수號 국세청 첫 세무조사는 개발지역 탈세혐의자 84명</a><span class="src">한국세정신문 12.09 12:00</span></li><li><a href="https://www.sejungilbo.com/news/articleView.html?idxno=61489" target="_blank" rel="noopener">인터넷 떠도는 &#x27;법인 종부세 꼼수 절세법&#x27;…감사원 &quot;조세회피 가장행위, 과세 정당&quot;</a><span class="src">세정일보 12.09 08:13</span></li><li><a href="https://www.taxtimes.co.kr/news/article.html?no=278127" target="_blank" rel="noopener">안덕수 신임 국세청장 첫 작품은…자본시장? 부동산? 물가?</a><span class="src">한국세정신문 12.07 11:08</span></li></ol>
       </div>
     </div>
-    <p class="fine" id="news-updated"></p>
+    <p class="fine" id="news-updated">업데이트: 2026-12-11 14:25 · 제목을 누르면 원문으로 이동합니다.</p>
   </div>
 </section>
 
