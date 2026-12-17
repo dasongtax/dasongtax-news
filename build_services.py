@@ -30,6 +30,9 @@ CSS = """<style>
 .sv-other a{color:var(--navy);font-weight:600;margin-right:12px}
 </style>"""
 
+VIDEOS = {"capital-gains-tax": [["smal7_tgKIU", "연말 부동산 양도, 올해 두 번 팔면 양도세 늘어날까?"], ["Ct2OdC4kZYY", "상생임대 12월 31일 마감, 양도세 감면 기한 정리"], ["IBK0k3zup8Y", "장특공제 개편, 2029년부터 '오래 산 집'만 공제"], ["MAFkcQz2fFE", "다주택자 양도세 중과, 2027년엔 줄어들까? 정부안 정리"]], "inheritance-gift-tax": [["udxpH9hcYK0", "자녀에게 돈 줄 때 증여세 0원? 10년 합산·재차증여 주의"], ["ENY01bJcdbs", "같은 10억, 아파트 vs 예금 상속세 차이? 금융재산 상속공제"], ["DUKETOXIrBE", "재건축 입주권 증여, 언제 줘야 덜 낼까? 취득세 3.5% vs 12%"], ["wD0aMA4CPz4", "주식 증여 후 주가 떨어졌다면? 신고기한 안에 취소·재증여"], ["5e3C1JwgeYE", "부모님 집 판 돈 2억, 증여 말고 빌리면? 차용증·상속 채권"]], "bookkeeping": [["hzZ7CE655nY", "세무기장, 어떤 분들께 필요할까요?"], ["B13qDsxO7Yc", "12월 31일 지나면 못 줄여요! 개인사업자 연말 절세 체크"], ["f-DfwCej0XM", "미용실 세금, 장부 없이 경비율 신고해도 될까?"], ["yWUev8oj_wk", "음식점 의제매입세액공제 9/109, 2028년까지 연장"], ["-OyAuJrhE2c", "접대비 한도, 우리 회사는 얼마까지?"]]}
+CHANNEL = "https://www.youtube.com/@%EB%8B%A4%EC%86%A1%EC%84%B8%EB%AC%B4%ED%9A%8C%EA%B3%84"
+
 PAGES = [
  {
   "slug": "capital-gains-tax",
@@ -163,6 +166,7 @@ def page(p):
     dl = "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in p["deadlines"])
     docs = "".join(f"<li>{e(d)}</li>" for d in p["docs"])
     rel = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in p["related"])
+    vids = "".join(f'<li><a href="https://www.youtube.com/shorts/{vid}" target="_blank" rel="noopener">{e(t)}</a></li>' for vid, t in VIDEOS.get(p["slug"], []))
     faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in p["faq"])
     others = "".join(f'<a href="/services/{o["slug"]}">{e(o["short"])}</a>' for o in PAGES if o is not p)
     ld = [
@@ -196,9 +200,10 @@ def page(p):
       <li>송원근 세무사가 직접 상담하고, 맡기시면 신고까지 진행합니다.</li></ol>
       <h2 style="margin-top:18px">미리 준비하시면 좋은 자료</h2><ul>{docs}</ul></div>
     <div class="sv-card"><h2>관련 계산기·검토 안내</h2><ul class="sv-links">{rel}</ul></div>
+    <div class="sv-card"><h2>송원근 세무사 1분 세금 영상</h2><ul class="sv-links">{vids}</ul><p class="law" style="margin-top:10px"><a href="{CHANNEL}/shorts" target="_blank" rel="noopener">유튜브 채널 전체 보기</a> · 영상 속 개정안은 국회 통과 전 내용일 수 있습니다.</p></div>
     <div class="sv-card sv-faq"><h2>자주 묻는 질문</h2>{faq}</div>
     {CTA}
-    <p class="sv-other">다른 업무 보기: {others}<a href="https://blog.naver.com/taxkeun" target="_blank" rel="noopener">세무 칼럼(네이버 블로그)</a></p>
+    <p class="sv-other">다른 업무 보기: {others}<a href="https://blog.naver.com/taxkeun" target="_blank" rel="noopener">세무 칼럼(네이버 블로그)</a><a href="{CHANNEL}" target="_blank" rel="noopener">유튜브</a></p>
     <p class="ck-disc">※ {DISC}</p>
   </div>
 </main>
