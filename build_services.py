@@ -196,11 +196,58 @@ PAGES = [
     ("환급은 언제 받나요?", "세무서는 청구를 받은 날부터 2개월 안에 결과를 알려야 합니다. 받아들여지면 환급금에 환급가산금이 붙어 지급됩니다. 2개월 안에 통지가 없으면 이의신청이나 심판청구로 다툴 수 있습니다."),
   ],
  },
+ {
+  "section": "industries",
+  "slug": "clinic",
+  "short": "병의원 세무",
+  "title": "송파·문정 병의원 세무 상담 | 다송세무회계 송원근 세무사",
+  "h1": "병의원 세무, 개원 준비부터 매달 장부까지",
+  "desc": "송파구 문정동 다송세무회계 송원근 세무사의 병의원 세무 상담. 개원 시 사업자등록·장비 매입, 진료(면세)·미용 시술(과세) 겸업 부가세, 사업장현황신고, 성실신고확인, 공동개원, 직원 4대보험·고용세액공제를 검토합니다.",
+  "lead": "의원·치과·한의원은 진료 대부분이 부가가치세 면세지만, 미용 목적 시술은 과세라서 한 병원 안에서 면세와 과세가 섞이는 경우가 많습니다. 수입금액이 커 성실신고확인 대상이 되기 쉽고, 장비·인테리어 투자와 직원 인건비도 큽니다. 다송세무회계는 송원근 세무사가 개원 준비 단계부터 매달 장부와 신고까지 직접 봅니다.",
+  "who": [
+    "개원을 준비하며 사업자등록, 인테리어·의료장비 매입 정리를 앞둔 원장님",
+    "피부·성형·치과처럼 비급여 미용 시술이 있어 부가세 신고가 필요한 병의원",
+    "수입금액이 늘어 성실신고확인 대상(보건업 연 5억 원 이상)이 되었거나 가까워진 병의원",
+    "두 명 이상이 함께 개원했거나 동업 지분을 정리하려는 원장님",
+    "세무대리인을 바꾸거나, 지난 신고에서 빠진 공제가 있는지 확인하고 싶은 병의원",
+  ],
+  "check": [
+    "<b>면세·과세 구분</b>: 진료는 면세, 쌍꺼풀·코성형 등 미용 성형과 여드름·제모·탈모·피부미백 등 미용 시술은 과세. 과세 매출이 있으면 부가세 신고",
+    "<b>매입세액 안분</b>: 장비·인테리어·임차료처럼 면세와 과세에 함께 쓰는 매입은 공급가액 비율로 나눠 과세 부분만 공제",
+    "<b>사업장현황신고</b>: 면세 수입금액을 다음 해 2월 10일까지 신고(부가세를 신고한 과세 부분은 신고한 것으로 봄)",
+    "<b>성실신고확인</b>: 보건업은 수입금액 5억 원 이상이면 대상. 의료비·교육비·월세 세액공제와 확인비용 세액공제까지 함께 검토",
+    "<b>개원 투자</b>: 의료장비·인테리어 감가상각, 통합투자세액공제 적용 여부, 창업 감면은 업종 요건부터 확인",
+    "<b>인건비</b>: 직원 4대보험·원천세, 통합고용세액공제 상시근로자 계산",
+    "<b>공동개원</b>: 동업계약서의 손익분배 비율과 공동사업장 신고, 출자금·차입금 이자 처리",
+  ],
+  "law": "근거: 부가가치세법 제26조·제40조, 같은 법 시행령 제35조, 소득세법 제70조의2·제78조, 같은 법 시행령 제133조",
+  "deadlines": [
+    ("사업장현황신고(면세 수입)", "다음 해 2월 10일까지"),
+    ("부가가치세 확정신고(과세 매출이 있을 때)", "1기 7월 25일, 2기 다음 해 1월 25일까지"),
+    ("종합소득세", "다음 해 5월 31일까지 (성실신고확인 대상은 6월 30일까지)"),
+    ("원천세", "지급한 달의 다음 달 10일까지"),
+  ],
+  "deadline_law": "근거: 소득세법 제70조·제70조의2·제78조, 부가가치세법 제49조",
+  "docs": ["사업자등록증, 의료기관 개설신고증", "인테리어·의료장비 계약서와 세금계산서", "진료과목별(급여·비급여, 과세 시술) 매출 자료", "직원 명부와 급여 내역", "공동개원이면 동업계약서"],
+  "related": [("/checkups/2026-12-09-clinic-common-input-vat", "미용 시술과 보험 진료를 함께 하는 병의원, 부가세 매입세액을 덜 공제받지 않았나요?"),
+              ("/checkups/2026-12-03-sincere-filer-medical-education-credit", "성실신고확인을 받는 개인사업자, 병원비·학비·월세 세액공제도 받으셨나요?"),
+              ("/checkups/2026-11-30-investment-credit-2024-temporary", "2024년에 기계·설비를 산 중소기업·개인사업자, 투자세액공제를 12%로 받으셨나요?"),
+              ("/checkups/2026-12-07-vehicle-depreciation-claim", "사업용 승용차 감가상각비를 장부에 넣지 않으셨나요?"),
+              ("/services/tax-refund-claim", "경정청구(세금 환급) 안내")],
+  "faq": [
+    ("병원 매출은 모두 부가세가 없나요?", "질병 치료를 위한 진료는 부가세가 면제됩니다. 다만 쌍꺼풀·코성형 같은 미용 목적 성형과 여드름·제모·탈모·피부미백 등 건강보험 요양급여 대상이 아닌 미용 시술은 부가세가 과세됩니다. 과세 매출이 있으면 부가세 신고를 해야 합니다."),
+    ("면세 병원도 2월에 신고할 것이 있나요?", "부가세가 면제되는 개인 병의원은 1년 동안의 면세 수입금액을 다음 해 2월 10일까지 사업장현황신고로 신고해야 합니다. 과세 매출을 부가세로 신고했다면 그 부분은 사업장현황신고를 한 것으로 봅니다."),
+    ("개인 병원을 주식회사로 바꿀 수 있나요?", "의료기관은 의료법에 따라 의사 개인이나 비영리 의료법인 등만 개설할 수 있어, 일반 주식회사로 바꾸는 방식의 법인전환은 할 수 없습니다. 병원 운영 구조를 바꾸려면 의료법 검토가 함께 필요합니다."),
+  ],
+ },
 ]
 
 
 def page(p):
-    url = f"{BASE}/services/{p['slug']}"
+    sec = p.get("section", "services")
+    url = f"{BASE}/{sec}/{p['slug']}"
+    sec_name = "업종별 세무" if sec == "industries" else "업무 분야"
+    sec_anchor = "/#industries" if sec == "industries" else "/#services"
     who = "".join(f"<li>{w}</li>" for w in p["who"])
     chk = "".join(f"<li>{c}</li>" for c in p["check"])
     dl = "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in p["deadlines"])
@@ -211,8 +258,9 @@ def page(p):
         related = [(f"/checkups/{i['id']}", i["title"]) for i in sorted(items, key=lambda i: i["date"], reverse=True)]
     rel = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in related)
     vids = "".join(f'<li><a href="https://www.youtube.com/shorts/{vid}" target="_blank" rel="noopener">{e(t)}</a></li>' for vid, t in VIDEOS.get(p["slug"], []))
+    vid_card = (f'<div class="sv-card"><h2>송원근 세무사 1분 세금 영상</h2><ul class="sv-links">{vids}</ul><p class="law" style="margin-top:10px"><a href="{CHANNEL}/shorts" target="_blank" rel="noopener">유튜브 채널 전체 보기</a> · 영상 속 개정안은 국회 통과 전 내용일 수 있습니다.</p></div>' if vids else "")
     faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in p["faq"])
-    others = "".join(f'<a href="/services/{o["slug"]}">{e(o["short"])}</a>' for o in PAGES if o is not p)
+    others = "".join(f'<a href="/{o.get("section", "services")}/{o["slug"]}">{e(o["short"])}</a>' for o in PAGES if o is not p)
     ld = [
         {"@context": "https://schema.org", "@type": "Service", "name": p["short"] + " 상담·신고", "serviceType": p["short"],
          "description": p["desc"], "url": url, "areaServed": ["서울 송파구", "문정동"],
@@ -224,14 +272,14 @@ def page(p):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "다송세무회계", "item": BASE + "/"},
-            {"@type": "ListItem", "position": 2, "name": "업무 분야", "item": BASE + "/#services"},
+            {"@type": "ListItem", "position": 2, "name": sec_name, "item": BASE + sec_anchor},
             {"@type": "ListItem", "position": 3, "name": p["short"], "item": url}]},
     ]
     extra = CSS + "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for x in ld)
     h = head(p["title"], p["desc"], url, extra).replace('content="article"', 'content="website"')
     return h + f"""<main class="ck-page">
   <div class="wrap" style="max-width:820px">
-    <a class="ck-back" href="/#services">업무 분야 전체 보기</a>
+    <a class="ck-back" href="{sec_anchor}">{sec_name} 전체 보기</a>
     <p class="ck-meta">송파구 문정동 · 다송세무회계 · {e(p['short'])}</p>
     <h1>{e(p['h1'])}</h1>
     <p class="sv-lead">{e(p['lead'])}</p>
@@ -244,10 +292,10 @@ def page(p):
       <li>송원근 세무사가 직접 상담하고, 맡기시면 신고까지 진행합니다.</li></ol>
       <h2 style="margin-top:18px">미리 준비하시면 좋은 자료</h2><ul>{docs}</ul></div>
     <div class="sv-card"><h2>관련 계산기·검토 안내</h2><ul class="sv-links">{rel}</ul></div>
-    <div class="sv-card"><h2>송원근 세무사 1분 세금 영상</h2><ul class="sv-links">{vids}</ul><p class="law" style="margin-top:10px"><a href="{CHANNEL}/shorts" target="_blank" rel="noopener">유튜브 채널 전체 보기</a> · 영상 속 개정안은 국회 통과 전 내용일 수 있습니다.</p></div>
+    {vid_card}
     <div class="sv-card sv-faq"><h2>자주 묻는 질문</h2>{faq}</div>
     {CTA}
-    <p class="sv-other">다른 업무 보기: {others}<a href="https://blog.naver.com/taxkeun" target="_blank" rel="noopener">세무 칼럼(네이버 블로그)</a><a href="{CHANNEL}" target="_blank" rel="noopener">유튜브</a></p>
+    <p class="sv-other">다른 분야 보기: {others}<a href="https://blog.naver.com/taxkeun" target="_blank" rel="noopener">세무 칼럼(네이버 블로그)</a><a href="{CHANNEL}" target="_blank" rel="noopener">유튜브</a></p>
     <p class="ck-disc">※ {DISC}</p>
   </div>
 </main>
@@ -255,13 +303,14 @@ def page(p):
 
 
 def main():
-    os.makedirs(os.path.join(SITE, "services"), exist_ok=True)
     for p in PAGES:
-        open(os.path.join(SITE, "services", p["slug"] + ".html"), "w", encoding="utf-8").write(page(p))
+        sec = p.get("section", "services")
+        os.makedirs(os.path.join(SITE, sec), exist_ok=True)
+        open(os.path.join(SITE, sec, p["slug"] + ".html"), "w", encoding="utf-8").write(page(p))
     sm = os.path.join(SITE, "sitemap.xml")
     t = open(sm, encoding="utf-8").read()
-    t = re.sub(r"\s*<url><loc>https://dasongtax.co.kr/services/[^<]*</loc>.*?</url>", "", t)
-    add = "".join(f"  <url><loc>{BASE}/services/{p['slug']}</loc><lastmod>2026-12-17</lastmod></url>\n" for p in PAGES)
+    t = re.sub(r"\s*<url><loc>https://dasongtax.co.kr/(services|industries)/[^<]*</loc>.*?</url>", "", t)
+    add = "".join(f"  <url><loc>{BASE}/{p.get('section', 'services')}/{p['slug']}</loc><lastmod>2026-12-17</lastmod></url>\n" for p in PAGES)
     t = t.replace("  <url><loc>https://dasongtax.co.kr/yangdo</loc>", add + "  <url><loc>https://dasongtax.co.kr/yangdo</loc>", 1)
     open(sm, "w", encoding="utf-8").write(t)
     write_llms()
@@ -285,7 +334,9 @@ def write_llms():
 - 채널: 네이버 블로그 https://blog.naver.com/taxkeun , 유튜브 {CHANNEL}
 
 ## 전문 세금분야 업무
-""" + "".join(f"- [{p['short']}]({B}/services/{p['slug']}): {p['desc']}\n" for p in PAGES) + f"""
+""" + "".join(f"- [{p['short']}]({B}/services/{p['slug']}): {p['desc']}\n" for p in PAGES if p.get("section", "services") == "services") + """
+## 업종별 세무
+""" + "".join(f"- [{p['short']}]({B}/{p['section']}/{p['slug']}): {p['desc']}\n" for p in PAGES if p.get("section") == "industries") + f"""
 ## 세금 계산기
 - [양도소득세 계산기]({B}/yangdo)
 - [증여세 계산기]({B}/gift)

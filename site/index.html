@@ -113,7 +113,7 @@ html{scroll-padding-top:80px}
 .brand-mark{width:40px;height:40px;display:block}
 .brand small{display:block;font-weight:500;font-size:12px;color:var(--muted);line-height:1.2}
 .nav{display:flex;gap:22px;margin-left:auto}
-.nav a{text-decoration:none;font-size:15px;color:var(--muted)}
+.nav a{text-decoration:none;font-size:15px;color:var(--muted);white-space:nowrap}.nav-dd .dd-top{white-space:nowrap}@media (min-width:901px) and (max-width:1280px){.nav{gap:14px}.nav a{font-size:14px}}@media (min-width:901px) and (max-width:1100px){.nav{gap:11px}.nav a{font-size:13.5px}.nav a.nav-opt{display:none}}
 .nav a:hover{color:var(--navy)}
 .nav-dd{position:relative;display:flex;align-items:center}.nav-dd .dd{display:none;position:absolute;top:100%;left:-14px;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(20,30,45,.12);padding:8px 0;min-width:220px;z-index:30}.nav-dd .dd::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}.nav-dd:hover .dd,.nav-dd:focus-within .dd{display:block}.nav-dd .dd a{display:block;padding:9px 18px;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}.nav-dd .dd a:hover{background:#F2F4F8;color:var(--navy)}.nav-dd .dd .dd-all{border-top:1px solid var(--line);margin-top:4px;padding-top:11px;color:var(--muted);font-size:14px}.m-dd{display:none}
 .call{background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:9px 16px;border-radius:6px;white-space:nowrap}
@@ -319,7 +319,7 @@ footer .note{margin-top:16px;color:#8597B3}
   .nav::-webkit-scrollbar{display:none}
   .nav a{flex:0 0 auto;font-size:14px}
   .nav-dd .dd{display:none!important}
-  header.top.dd-open .m-dd{display:flex;flex-wrap:wrap;order:4;width:100%;gap:8px;padding:0 0 12px}
+  header.top.dd-open-svc .m-dd[data-for=svc],header.top.dd-open-ind .m-dd[data-for=ind]{display:flex;flex-wrap:wrap;order:4;width:100%;gap:8px;padding:0 0 12px}
   .m-dd::-webkit-scrollbar{display:none}
   .m-dd a{flex:0 0 auto;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--navy);text-decoration:none;background:#F7F8FA}
   .call{margin-left:auto}
@@ -345,19 +345,20 @@ footer .note{margin-top:16px;color:#8597B3}
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">세무사 소개</a>
-      <div class="nav-dd"><a class="dd-top" href="/#services" aria-haspopup="true" aria-expanded="false">업무 분야 <span aria-hidden="true">▾</span></a><div class="dd"><a href="/services/capital-gains-tax">양도소득세</a><a href="/services/inheritance-gift-tax">상속세·증여세</a><a href="/services/bookkeeping">개인·법인 세무기장</a><a href="/services/tax-refund-claim">경정청구(세금 환급)</a><a class="dd-all" href="/#services">업무 분야 전체 보기</a></div></div>
+      <div class="nav-dd"><a class="dd-top" data-dd="svc" href="/#services" aria-haspopup="true" aria-expanded="false">업무 분야 <span aria-hidden="true">▾</span></a><div class="dd"><a href="/services/capital-gains-tax">양도소득세</a><a href="/services/inheritance-gift-tax">상속세·증여세</a><a href="/services/bookkeeping">개인·법인 세무기장</a><a href="/services/tax-refund-claim">경정청구(세금 환급)</a><a class="dd-all" href="/#services">업무 분야 전체 보기</a></div></div><div class="nav-dd"><a class="dd-top" data-dd="ind" href="/#industries" aria-haspopup="true" aria-expanded="false">업종별 세무 <span aria-hidden="true">▾</span></a><div class="dd"><a href="/industries/clinic">병의원</a><a class="dd-all" href="/#industries">업종별 세무 전체 보기</a></div></div>
       <a href="#tools">세금 계산</a>
-      <a href="#schedule">세무일정</a>
+      <a class="nav-opt" href="#schedule">세무일정</a>
       <a href="#news">판례·뉴스</a>
       <a href="#checkups">검토 안내</a>
-      <a href="#process">상담 절차</a>
+      <a class="nav-opt" href="#process">상담 절차</a>
       <a href="#visit">오시는 길</a>
     </nav>
-    <div class="m-dd" aria-label="업무 분야"><a href="/services/capital-gains-tax">양도소득세</a><a href="/services/inheritance-gift-tax">상속세·증여세</a><a href="/services/bookkeeping">개인·법인 세무기장</a><a href="/services/tax-refund-claim">경정청구(세금 환급)</a></div>
+    <div class="m-dd" data-for="svc" aria-label="업무 분야"><a href="/services/capital-gains-tax">양도소득세</a><a href="/services/inheritance-gift-tax">상속세·증여세</a><a href="/services/bookkeeping">개인·법인 세무기장</a><a href="/services/tax-refund-claim">경정청구(세금 환급)</a></div>
+    <div class="m-dd" data-for="ind" aria-label="업종별 세무"><a href="/industries/clinic">병의원</a></div>
     <a class="call" href="tel:0220390481">02-2039-0481</a>
   </div>
 </header>
-<script>(function(){var t=document.querySelector(".dd-top"),h=document.querySelector("header.top");if(!t||!h)return;t.addEventListener("click",function(e){if(window.matchMedia("(max-width:900px)").matches){e.preventDefault();var o=h.classList.toggle("dd-open");t.setAttribute("aria-expanded",o)}});})();</script>
+<script>(function(){var h=document.querySelector("header.top");if(!h)return;document.querySelectorAll(".dd-top").forEach(function(t){t.addEventListener("click",function(e){if(!window.matchMedia("(max-width:900px)").matches)return;e.preventDefault();var k="dd-open-"+t.getAttribute("data-dd"),o=!h.classList.contains(k);h.classList.remove("dd-open-svc","dd-open-ind");document.querySelectorAll(".dd-top").forEach(function(x){x.setAttribute("aria-expanded","false")});if(o){h.classList.add(k);t.setAttribute("aria-expanded","true")}})})})();</script>
 
 <main>
 <section class="hero" aria-labelledby="hero-title">
@@ -472,6 +473,18 @@ footer .note{margin-top:16px;color:#8597B3}
       <div class="svc"><h3><a href="/services/bookkeeping">법인 세무기장</a></h3><p>법인세·부가가치세 신고, 부동산 매매법인 기장, 결산과 재무제표 작성. <a class="svc-more" href="/services/bookkeeping">자세히 보기 →</a></p></div>
       <div class="svc"><h3><a href="/services/tax-refund-claim">경정청구</a></h3><p>이미 신고·납부한 세금이 법에 비해 많이 계산된 경우, 법정신고기한이 지난 후 5년 안에 바로잡아 달라고 청구하는 절차입니다. 공제·감면 누락 여부를 검토하고 청구서를 작성합니다. <a class="svc-more" href="/services/tax-refund-claim">자세히 보기 →</a></p></div>
       <div class="svc"><h3><a href="/services/bookkeeping">법인전환</a></h3><p>개인사업자의 법인전환(포괄양수도·현물출자) 시 세금 비교와 절차 안내. <a class="svc-more" href="/services/bookkeeping">자세히 보기 →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="services industries" id="industries" aria-labelledby="ind-title" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="ind-title">업종별 세무</h2>
+      <p>업종마다 다른 세금 쟁점을 정리했습니다.</p>
+    </div>
+    <div class="svc-list">
+      <div class="svc"><h3><a href="/industries/clinic">병의원</a></h3><p>진료(면세)와 미용 시술(과세) 겸업 부가세, 사업장현황신고, 성실신고확인, 개원 장비 투자와 직원 인건비까지 검토합니다. <a class="svc-more" href="/industries/clinic">자세히 보기 →</a></p></div>
     </div>
   </div>
 </section>

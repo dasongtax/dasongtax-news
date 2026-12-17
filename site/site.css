@@ -26,7 +26,7 @@ a{color:inherit}
 .brand-mark{width:40px;height:40px;display:block}
 .brand small{display:block;font-weight:500;font-size:12px;color:var(--muted);line-height:1.2}
 .nav{display:flex;gap:22px;margin-left:auto}
-.nav a{text-decoration:none;font-size:15px;color:var(--muted)}
+.nav a{text-decoration:none;font-size:15px;color:var(--muted);white-space:nowrap}.nav-dd .dd-top{white-space:nowrap}@media (min-width:901px) and (max-width:1280px){.nav{gap:14px}.nav a{font-size:14px}}@media (min-width:901px) and (max-width:1100px){.nav{gap:11px}.nav a{font-size:13.5px}.nav a.nav-opt{display:none}}
 .nav a:hover{color:var(--navy)}
 .nav-dd{position:relative;display:flex;align-items:center}.nav-dd .dd{display:none;position:absolute;top:100%;left:-14px;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(20,30,45,.12);padding:8px 0;min-width:220px;z-index:30}.nav-dd .dd::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}.nav-dd:hover .dd,.nav-dd:focus-within .dd{display:block}.nav-dd .dd a{display:block;padding:9px 18px;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}.nav-dd .dd a:hover{background:#F2F4F8;color:var(--navy)}.nav-dd .dd .dd-all{border-top:1px solid var(--line);margin-top:4px;padding-top:11px;color:var(--muted);font-size:14px}.m-dd{display:none}
 .call{background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:9px 16px;border-radius:6px;white-space:nowrap}
@@ -223,7 +223,7 @@ footer .note{margin-top:16px;color:#8597B3}
   .nav::-webkit-scrollbar{display:none}
   .nav a{flex:0 0 auto;font-size:14px}
   .nav-dd .dd{display:none!important}
-  header.top.dd-open .m-dd{display:flex;flex-wrap:wrap;order:4;width:100%;gap:8px;padding:0 0 12px}
+  header.top.dd-open-svc .m-dd[data-for=svc],header.top.dd-open-ind .m-dd[data-for=ind]{display:flex;flex-wrap:wrap;order:4;width:100%;gap:8px;padding:0 0 12px}
   .m-dd::-webkit-scrollbar{display:none}
   .m-dd a{flex:0 0 auto;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--navy);text-decoration:none;background:#F7F8FA}
   .call{margin-left:auto}
