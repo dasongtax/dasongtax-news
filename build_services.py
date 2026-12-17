@@ -243,6 +243,10 @@ PAGES = [
 ]
 
 
+from industries_data import INDUSTRIES
+PAGES += INDUSTRIES
+IND = [p for p in PAGES if p.get("section") == "industries"]
+
 def page(p):
     sec = p.get("section", "services")
     url = f"{BASE}/{sec}/{p['slug']}"
@@ -302,7 +306,25 @@ def page(p):
 """ + FOOT
 
 
+def sync_industry_nav():
+    """업종별 세무 드롭다운·모바일 칩·홈 섹션을 IND 목록으로 맞춤"""
+    import glob
+    dd = "".join(f'<a href="/industries/{p["slug"]}">{e(p["short"].replace(" 세무", ""))}</a>' for p in IND)
+    chips = dd
+    files = [os.path.join(SITE, f) for f in ("index.html", "yangdo.html", "gift.html", "property.html", "jongbu.html")]
+    for f in files + [os.path.join(SITE, "..", "build_checkups.py")]:
+        t = open(f, encoding="utf-8").read()
+        t2 = re.sub(r'(<a class="dd-top" data-dd="ind"[^>]*>.*?</a><div class="dd">).*?(<a class="dd-all")', lambda m: m.group(1) + dd + m.group(2), t, flags=re.S)
+        t2 = re.sub(r'(<div class="m-dd" data-for="ind" aria-label="업종별 세무">).*?(</div>)', lambda m: m.group(1) + chips + m.group(2), t2, flags=re.S)
+        if f.endswith("index.html"):
+            items = "".join(f'\n      <div class="svc"><h3><a href="/industries/{p["slug"]}">{e(p["short"].replace(" 세무", ""))}</a></h3><p>{e(p.get("card") or p["desc"].split(". ", 1)[1])} <a class="svc-more" href="/industries/{p["slug"]}">자세히 보기 →</a></p></div>' for p in IND)
+            t2 = re.sub(r'(<section class="services industries" id="industries".*?<div class="svc-list">).*?(\n    </div>\n  </div>\n</section>)', lambda m: m.group(1) + items + m.group(2), t2, flags=re.S)
+        if t2 != t:
+            open(f, "w", encoding="utf-8").write(t2)
+
+
 def main():
+    sync_industry_nav()
     for p in PAGES:
         sec = p.get("section", "services")
         os.makedirs(os.path.join(SITE, sec), exist_ok=True)
