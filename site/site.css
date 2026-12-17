@@ -217,7 +217,10 @@ footer .note{margin-top:16px;color:#8597B3}
 @media (max-width:900px){
   .hero .wrap,.about .wrap,.visit .wrap{grid-template-columns:1fr}
   .svc-list{grid-template-columns:1fr}
-  .nav{display:none}
+  .top .wrap{flex-wrap:wrap;height:auto;padding-top:12px;row-gap:0}
+  .nav{display:flex;order:3;width:100%;margin-left:0;overflow-x:auto;white-space:nowrap;gap:18px;padding:10px 0 12px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;font-size:14px}
   .call{margin-left:auto}
   .portrait{max-width:220px}
   section{padding:64px 0}

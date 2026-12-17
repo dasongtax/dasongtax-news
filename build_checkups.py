@@ -93,6 +93,7 @@ def head(title, desc, canon, extra=""):
       <img class="brand-mark" src="/logo-mark.png" alt="" width="40" height="40">
       <span>다송세무회계<small>송원근 세무사</small></span>
     </a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="/#services">업무 분야</a><a href="/#tools">세금 계산</a><a href="/checkups/">검토 안내</a><a href="/#faq">자주 묻는 질문</a><a href="/#visit">오시는 길</a></nav>
     <a class="call" href="tel:0220390481">02-2039-0481</a>
   </div>
 </header>
@@ -121,7 +122,7 @@ CTA = f"""<div class="ck-cta">
 
 
 def item_page(it):
-    url = f"{BASE}/checkups/{it['id']}.html"
+    url = f"{BASE}/checkups/{it['id']}"
     who = " / ".join(it.get("targets", [])[:2])
     desc = f"{it['title']} 대상: {who}. {it.get('benefit','')}"[:155]
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": it["title"],
@@ -153,7 +154,7 @@ def item_page(it):
 def list_page(items):
     url = f"{BASE}/checkups/"
     lis = "".join(
-        f'<li><span class="t">{e(i.get("tax"))} · {e(i["date"])}</span><a href="/checkups/{e(i["id"])}.html">{e(i["title"])}</a>'
+        f'<li><span class="t">{e(i.get("tax"))} · {e(i["date"])}</span><a href="/checkups/{e(i["id"])}">{e(i["title"])}</a>'
         f'<span class="who">{e(" / ".join(i.get("targets", [])[:2]))}</span></li>' for i in items)
     return head("이런 분은 검토해 보세요 | 다송세무회계 송원근 세무사",
                 "양도세·상속증여세·조특법 공제감면·취득세·재산세 등 세법 조문과 판례를 검토해, 받을 수 있는 세금 혜택과 경정청구(환급) 가능성을 대상별로 정리합니다.",
@@ -172,13 +173,13 @@ def list_page(items):
 
 def home_block(items):
     lis = "".join(
-        f'<li><span class="t">{e(i.get("tax"))} · {e(i["date"])}</span><a href="/checkups/{e(i["id"])}.html">{e(i["title"])}</a>'
+        f'<li><span class="t">{e(i.get("tax"))} · {e(i["date"])}</span><a href="/checkups/{e(i["id"])}">{e(i["title"])}</a>'
         f'<span class="who">{e(" / ".join(i.get("targets", [])[:2]))}</span></li>' for i in items[:CARDS])
     rest = items[CARDS:CARDS + TOC_MAX]
     toc = ""
     if rest:
         toc = ('<div class="ck-toc"><h3>지난 검토 안내</h3><ol>' + "".join(
-            f'<li><span class="d">{e(i["date"])} · {e(i.get("tax"))}</span><a href="/checkups/{e(i["id"])}.html">{e(i["title"])}</a></li>'
+            f'<li><span class="d">{e(i["date"])} · {e(i.get("tax"))}</span><a href="/checkups/{e(i["id"])}">{e(i["title"])}</a></li>'
             for i in rest) + "</ol></div>")
     return f"""<!--CHECKUPS-START-->
 {HOME_CSS}
@@ -215,8 +216,9 @@ def main():
     t = re.sub(r"\s*<url><loc>https://dasongtax.co.kr/checkups/[^<]*</loc>.*?</url>", "", t)
     today = datetime.date.today().isoformat()
     add = f"  <url><loc>{BASE}/checkups/</loc><lastmod>{today}</lastmod></url>\n" + "".join(
-        f"  <url><loc>{BASE}/checkups/{i['id']}.html</loc><lastmod>{i['date']}</lastmod></url>\n" for i in items)
+        f"  <url><loc>{BASE}/checkups/{i['id']}</loc><lastmod>{i['date']}</lastmod></url>\n" for i in items)
     t = t.replace("</urlset>", add + "</urlset>")
+    t = re.sub(r"(<loc>https://dasongtax.co.kr/</loc><lastmod>)[^<]*", lambda m: m.group(1) + today, t)
     open(sm, "w", encoding="utf-8").write(t)
     print(f"built {len(items)} checkups")
 
