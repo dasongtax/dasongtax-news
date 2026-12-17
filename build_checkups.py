@@ -93,10 +93,12 @@ def head(title, desc, canon, extra=""):
       <img class="brand-mark" src="/logo-mark.png" alt="" width="40" height="40">
       <span>다송세무회계<small>송원근 세무사</small></span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="/#services">업무 분야</a><a href="/#tools">세금 계산</a><a href="/checkups/">검토 안내</a><a href="/#faq">자주 묻는 질문</a><a href="/#visit">오시는 길</a></nav>
+    <nav class="nav" aria-label="주요 메뉴"><div class="nav-dd"><a class="dd-top" href="/#services" aria-haspopup="true" aria-expanded="false">업무 분야 <span aria-hidden="true">▾</span></a><div class="dd"><a href="/services/capital-gains-tax">양도소득세</a><a href="/services/inheritance-gift-tax">상속세·증여세</a><a href="/services/bookkeeping">개인·법인 세무기장</a><a href="/services/tax-refund-claim">경정청구(세금 환급)</a><a class="dd-all" href="/#services">업무 분야 전체 보기</a></div></div><a href="/#tools">세금 계산</a><a href="/checkups/">검토 안내</a><a href="/#faq">자주 묻는 질문</a><a href="/#visit">오시는 길</a></nav>
+    <div class="m-dd" aria-label="업무 분야"><a href="/services/capital-gains-tax">양도소득세</a><a href="/services/inheritance-gift-tax">상속세·증여세</a><a href="/services/bookkeeping">개인·법인 세무기장</a><a href="/services/tax-refund-claim">경정청구(세금 환급)</a></div>
     <a class="call" href="tel:0220390481">02-2039-0481</a>
   </div>
 </header>
+<script>(function(){{var t=document.querySelector(".dd-top"),h=document.querySelector("header.top");if(!t||!h)return;t.addEventListener("click",function(e){{if(window.matchMedia("(max-width:900px)").matches){{e.preventDefault();var o=h.classList.toggle("dd-open");t.setAttribute("aria-expanded",o)}}}});}})();</script>
 """
 
 FOOT = f"""<footer>
