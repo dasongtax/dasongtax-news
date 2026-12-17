@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""전문 분야 페이지(site/services/*.html)를 만든다. 내용은 이 파일의 PAGES에서 고친다.
+사용: python3 build_services.py  (저장소 루트에서)
+"""
+import json, os, re
+from build_checkups import head, FOOT, CTA, BASE, SITE, e
+
+DISC = ("이 페이지는 일반적인 세무 정보 안내입니다. 실제 세금과 특례 적용 여부는 개인별 사실관계와 신고 시점의 법령에 따라 "
+        "달라지므로, 신고 전에 반드시 개별 검토를 받으시기 바랍니다.")
+
+CSS = """<style>
+.sv-lead{font-size:17px;color:var(--muted);line-height:1.8;margin:0 0 8px}
+.sv-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 26px;margin:18px 0}
+.sv-card h2{font-size:19px;color:var(--navy);margin:0 0 12px}
+.sv-card ul,.sv-card ol{margin:0;padding-left:20px;line-height:1.85}
+.sv-card li{margin:2px 0}
+.sv-card p{margin:0 0 8px;line-height:1.8}
+.sv-card .law{font-size:13.5px;color:var(--muted)}
+.sv-table{width:100%;border-collapse:collapse;font-size:15px}
+.sv-table th,.sv-table td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;line-height:1.6}
+.sv-table th{color:var(--navy);width:34%;font-weight:600}
+.sv-links{list-style:none;padding:0!important;margin:0}
+.sv-links li{padding:7px 0;border-top:1px dashed var(--line)}
+.sv-links li:first-child{border-top:0}
+.sv-links a{color:var(--ink);text-decoration:none;font-weight:600}
+.sv-links a:hover{color:var(--yellow)}
+.sv-faq h3{font-size:16px;color:var(--ink);margin:16px 0 6px}
+.sv-faq h3:first-of-type{margin-top:0}
+.sv-other{font-size:15px;color:var(--muted);margin-top:22px}
+.sv-other a{color:var(--navy);font-weight:600;margin-right:12px}
+</style>"""
+
+PAGES = [
+ {
+  "slug": "capital-gains-tax",
+  "short": "양도소득세",
+  "title": "송파·문정 양도소득세 상담 | 다송세무회계 송원근 세무사",
+  "h1": "양도소득세, 팔기 전에 먼저 계산해 보세요",
+  "desc": "송파구 문정동 다송세무회계 송원근 세무사의 양도소득세 상담. 1세대 1주택·일시적 2주택 비과세, 다주택 중과, 장기보유특별공제, 입주권·분양권, 예정신고까지 직접 검토합니다.",
+  "lead": "주택·토지·상가를 팔 때 내는 양도소득세는 같은 금액에 팔아도 보유·거주 기간, 주택 수, 취득 시점의 지역에 따라 세금이 크게 달라집니다. 다송세무회계 송원근 세무사가 계약 전 검토부터 예정신고까지 직접 맡습니다.",
+  "who": [
+    "집을 한 채 팔면서 1세대 1주택 비과세가 되는지 확인하고 싶은 분",
+    "새 집을 먼저 사서 일시적으로 2주택이 된 분",
+    "조정대상지역에 2주택 이상을 가지고 있어 중과 여부가 걱정되는 분",
+    "재건축·재개발 조합원입주권이나 분양권을 팔거나, 대체주택을 가진 분",
+    "상속받은 집·토지, 가족에게 싸게 산 부동산을 파는 분",
+    "토지거래허가구역·비사업용 토지를 파는 분",
+  ],
+  "check": [
+    "<b>1세대 1주택 비과세</b>: 2년 보유(취득 당시 조정대상지역이면 2년 거주 포함), 양도가액 12억원 초과분 과세 계산",
+    "<b>일시적 2주택 특례</b>: 기존 집 취득 1년 뒤 새 집 취득, 새 집 취득일부터 3년 안에 기존 집 양도. 2026년 8월 4일 이후 조정대상지역 안에서 조정대상지역 새 집을 산 경우는 2년",
+    "<b>다주택 중과</b>: 조정대상지역 2주택 +20%p, 3주택 이상 +30%p와 장기보유특별공제 배제 여부, 중과 제외 주택 해당 여부",
+    "<b>장기보유특별공제</b>: 보유 3년 이상부터 적용, 1세대 1주택은 보유·거주기간별 최대 80%",
+    "<b>필요경비</b>: 취득세, 중개수수료, 확장·샷시 같은 자본적 지출 등 빠뜨리기 쉬운 비용과 증빙",
+    "<b>입주권·분양권, 대체주택, 상속주택 특례</b>와 부담부증여 시 양도세·증여세 함께 계산",
+  ],
+  "law": "근거: 소득세법 제89조·제95조·제104조·제105조, 같은 법 시행령 제154조·제155조·제160조",
+  "deadlines": [
+    ("예정신고", "양도일이 속하는 달의 말일부터 2개월 안 (부담부증여의 채무 부분은 3개월)"),
+    ("확정신고", "같은 해에 여러 건을 양도한 경우 등, 다음 해 5월 1일~31일"),
+    ("토지거래허가구역 토지", "허가 전에 대금을 다 받은 경우 허가일이 속하는 달의 말일부터 2개월"),
+  ],
+  "deadline_law": "근거: 소득세법 제105조·제110조",
+  "docs": ["매매계약서(취득·양도 모두)", "취득세 영수증, 중개수수료 영수증", "공사비·샷시·확장 등 자본적 지출 증빙", "세대원 주민등록등본·초본(주소 이력)", "다른 주택·입주권·분양권 보유 내역"],
+  "related": [("/yangdo", "양도소득세 계산기"), ("/checkups/2026-11-19-cgt-expenses", "집·땅 팔 때 쓴 공사비·중개수수료, 양도세 신고에서 빠지지 않았나요?"),
+              ("/checkups/2026-11-20-low-price-family-purchase", "가족에게 시세보다 싸게 산 부동산을 팔았나요?"),
+              ("/checkups/2026-12-08-family-corp-property-market-value", "가족법인과 부동산을 사고팔았는데 시세 기준 추징 통지를 받으셨나요?"),
+              ("/checkups/2026-12-04-incorporation-carryover-late-filing", "법인전환 후 양도세 신고를 놓쳐 이월과세가 배제된다는 안내를 받으셨나요?")],
+  "faq": [
+    ("집을 팔기 전에 상담해야 하나요, 판 뒤에 해도 되나요?", "비과세·중과 여부는 잔금일과 보유·거주 기간, 다른 주택의 취득·처분 순서로 정해집니다. 계약 전에 검토하면 잔금일 조정 등으로 선택할 수 있는 방법이 남아 있는 경우가 많아, 가능하면 계약 전에 상담하시는 것이 좋습니다."),
+    ("일시적 2주택은 몇 년 안에 팔아야 하나요?", "원칙은 새 집 취득일부터 3년입니다. 다만 2026년 10월 1일부터 시행된 개정으로, 조정대상지역에 기존 집이 있는 상태에서 2026년 8월 4일 이후 조정대상지역 새 집을 취득한 경우는 2년 안에 팔아야 합니다. 2026년 8월 3일 이전에 계약금을 낸 경우는 종전 규정이 적용됩니다."),
+    ("양도세 신고는 언제까지 해야 하나요?", "부동산은 양도일(보통 잔금일)이 속하는 달의 말일부터 2개월 안에 예정신고를 해야 합니다. 비과세 대상이라도 12억원 초과 고가주택은 신고 대상이 됩니다."),
+  ],
+ },
+ {
+  "slug": "inheritance-gift-tax",
+  "short": "상속세·증여세",
+  "title": "송파·문정 상속세·증여세 상담 | 다송세무회계 송원근 세무사",
+  "h1": "상속세·증여세, 재산을 넘기기 전에 순서를 정하세요",
+  "desc": "송파구 문정동 다송세무회계 송원근 세무사의 상속세·증여세 상담. 상속재산 평가, 배우자·일괄공제, 10년 합산, 자녀·배우자 증여, 혼인·출산공제, 부담부증여, 입주권 증여를 직접 검토합니다.",
+  "lead": "상속세와 증여세는 재산을 언제, 누구에게, 어떤 순서로 넘기느냐에 따라 세금이 달라지고, 평가 방법과 공제 요건을 놓치면 되돌리기 어렵습니다. 다송세무회계 송원근 세무사가 재산 평가부터 신고까지 직접 맡습니다.",
+  "who": [
+    "부모님이 돌아가셔서 상속세 신고 대상인지부터 확인해야 하는 분",
+    "상속재산을 가족끼리 어떻게 나눌지 세금과 함께 정하려는 분",
+    "자녀·배우자에게 현금, 아파트, 토지 지분을 증여하려는 분",
+    "재건축 조합원입주권을 자녀에게 증여하려는 분(증여세와 취득세, 조합원 지위 양도 제한 함께 검토)",
+    "결혼·출산을 앞둔 자녀에게 자금을 지원하려는 부모님",
+    "증여한 재산을 되돌리려 하거나, 이미 낸 세금을 다시 확인하고 싶은 분",
+  ],
+  "check": [
+    "<b>재산 평가</b>: 시가(매매사례가액·감정가액) 원칙과 기준시가 적용 가능 여부, 감정평가 필요성",
+    "<b>상속공제</b>: 일괄공제 5억원과 기초·인적공제 비교, 배우자 상속공제(최소 5억원, 최대 30억원)와 분할 기한, 금융재산·동거주택 공제",
+    "<b>사전증여 합산</b>: 상속개시 전 증여재산 가산, 증여는 같은 사람(부모는 부부 합산)에게 10년 안에 받은 재산 합산",
+    "<b>증여재산공제</b>: 배우자 6억원, 부모→성년 자녀 5천만원(미성년 2천만원), 혼인·출산 증여 1억원 추가",
+    "<b>부담부증여</b>: 채무 부분 양도소득세와 증여세를 함께 계산해 유불리 비교",
+    "<b>납부 방법</b>: 연부연납·물납 요건, 신고세액공제 3%",
+  ],
+  "law": "근거: 상속세 및 증여세법 제19조·제21조·제47조·제53조·제53조의2·제60조·제69조",
+  "deadlines": [
+    ("상속세 신고", "상속개시일(사망일)이 속하는 달의 말일부터 6개월 안 (피상속인이나 상속인이 외국에 주소를 둔 경우 9개월)"),
+    ("증여세 신고", "증여받은 날이 속하는 달의 말일부터 3개월 안"),
+    ("배우자 상속재산 분할", "상속세 신고기한 다음 날부터 9개월이 되는 날까지 분할·등기"),
+  ],
+  "deadline_law": "근거: 상속세 및 증여세법 제19조·제67조·제68조",
+  "docs": ["가족관계증명서, 제적등본(상속)", "부동산 등기부등본, 예금·주식 잔고증명", "최근 10년간 가족 간 증여·이체 내역", "부채 증빙(대출·임대보증금·장례비)", "증여 대상 재산의 매매·감정가 자료"],
+  "related": [("/gift", "증여세 계산기"), ("/checkups/2026-11-19-gift-return", "증여한 부동산·주식을 되돌리고 싶다면?"),
+              ("/checkups/2026-11-24-inheritance-installment-interest", "상속세 연부연납 가산금도 다시 계산됐는지 확인해 보세요"),
+              ("/checkups/2026-11-23-family-business-gift-5yr-aftercare", "가업승계 증여세 특례 후 5년이 지나 추징세를 내셨나요?")],
+  "faq": [
+    ("상속세는 재산이 얼마부터 내나요?", "상속세는 상속재산에서 공제를 뺀 금액에 매깁니다. 일괄공제 5억원이 기본이고 배우자가 있으면 배우자 상속공제가 최소 5억원 더해져, 배우자와 자녀가 함께 상속받는 경우 통상 10억원 안팎까지는 세금이 나오지 않는 경우가 많습니다. 다만 사전증여 합산, 재산 평가액, 채무에 따라 달라지므로 재산 목록으로 개별 계산해야 합니다."),
+    ("자녀에게 세금 없이 증여할 수 있는 금액은 얼마인가요?", "부모가 성년 자녀에게 증여하는 경우 10년간 5천만원(미성년 자녀는 2천만원)까지 공제됩니다. 자녀가 혼인신고일 전후 2년 안이나 출생일·입양신고일부터 2년 안에 받는 증여는 1억원이 추가로 공제됩니다. 부와 모에게 받은 금액은 합산합니다."),
+    ("증여세 신고를 꼭 해야 하나요?", "공제 범위 안이라 낼 세금이 없어도 신고해 두면 나중에 자금출처나 취득가액을 증명하는 근거가 됩니다. 기한 안에 신고하면 납부세액의 3%를 신고세액공제로 받을 수 있습니다."),
+  ],
+ },
+ {
+  "slug": "bookkeeping",
+  "short": "개인·법인 세무기장",
+  "title": "송파·문정 세무기장(개인사업자·법인) | 다송세무회계 송원근 세무사",
+  "h1": "개인사업자·법인 세무기장, 세무사가 직접 봅니다",
+  "desc": "송파구 문정동 다송세무회계 송원근 세무사의 개인사업자·법인 세무기장. 부가가치세·종합소득세·법인세 신고, 원천세·4대보험, 성실신고확인, 경정청구, 법인전환을 직접 맡습니다.",
+  "lead": "매달 장부와 신고는 놓치지 않는 것만큼 받을 수 있는 공제·감면을 빠뜨리지 않는 것이 중요합니다. 다송세무회계는 송원근 세무사가 거래처 장부를 직접 확인하고, 신고 전 공제·감면 누락 여부까지 함께 검토합니다.",
+  "who": [
+    "사업자등록을 막 했거나, 매출이 늘어 복식부기·성실신고 대상이 된 개인사업자",
+    "병의원, 부동산 매매법인, 광고대행업, 제조업, 통신판매업, 음식점·도소매·미용실 등",
+    "세무대리인을 바꾸려는 사업자(기존 장부·자료 인계 포함)",
+    "지난 신고에서 고용·투자 세액공제나 감면을 놓친 것 같은 사업자(경정청구)",
+    "개인사업자에서 법인으로 전환을 검토하는 분(포괄양수도·현물출자)",
+  ],
+  "check": [
+    "<b>장부와 신고</b>: 부가가치세, 종합소득세(성실신고확인 포함), 법인세 세무조정, 원천세와 4대보험 신고",
+    "<b>공제·감면</b>: 통합고용세액공제, 통합투자세액공제, 창업중소기업 감면 등 중복 적용 가능 여부와 사후관리",
+    "<b>업종별 쟁점</b>: 병의원 과세·면세 겸업 매입세액 안분, 부동산 매매법인 취득세·양도 시기, 업무용 승용차 비용",
+    "<b id=\"claim\">경정청구</b>: 법정신고기한이 지난 뒤 5년 안에, 공제·감면 누락으로 많이 낸 세금을 바로잡아 달라고 청구",
+    "<b>법인전환</b>: 포괄양수도·현물출자 방식별 세금 비교, 양도소득세 이월과세 요건과 신고 절차",
+  ],
+  "law": "근거: 부가가치세법 제49조, 소득세법 제70조·제70조의2, 법인세법 제60조, 국세기본법 제45조의2, 조세특례제한법 제32조",
+  "deadlines": [
+    ("부가가치세 확정신고", "1기(1~6월) 7월 25일까지, 2기(7~12월) 다음 해 1월 25일까지"),
+    ("종합소득세", "다음 해 5월 31일까지 (성실신고확인 대상은 6월 30일까지)"),
+    ("법인세", "사업연도 종료일이 속하는 달의 말일부터 3개월 안 (12월 결산 법인은 3월 31일)"),
+    ("원천세", "지급한 달의 다음 달 10일까지 (반기별 납부 승인 사업자는 7월·1월 10일)"),
+  ],
+  "deadline_law": "근거: 부가가치세법 제49조, 소득세법 제70조·제70조의2·제128조, 법인세법 제60조",
+  "docs": ["사업자등록증, 대표자 신분 확인", "홈택스 수임 동의(전자세금계산서·카드 매출 자료 조회)", "사업용 계좌·카드 내역", "직원 인적사항과 급여 내역", "직전 신고서와 장부(대리인 변경 시)"],
+  "related": [("/checkups/2026-12-02-startup-relief-employment-credit", "창업감면을 받는 해에 고용세액공제도 받으셨나요?"),
+              ("/checkups/2026-11-30-investment-credit-2024-temporary", "2024년 기계·설비 투자세액공제를 12%로 받으셨나요?"),
+              ("/checkups/2026-12-03-sincere-filer-medical-education-credit", "성실신고확인 사업자, 의료비·교육비·월세 세액공제도 받으셨나요?"),
+              ("/checkups/2026-12-09-clinic-common-input-vat", "병의원 부가세 매입세액, 덜 공제받지 않았나요?"),
+              ("/checkups/2026-12-07-vehicle-depreciation-claim", "사업용 승용차 감가상각비를 장부에 넣지 않으셨나요?")],
+  "faq": [
+    ("세무대리인을 바꾸면 기존 장부는 어떻게 하나요?", "홈택스 수임 동의를 새로 받고, 기존 대리인에게 받은 장부·신고서를 이어받아 기장합니다. 연도 중간에 바꾸더라도 그해 결산은 연속되도록 맞춥니다."),
+    ("지난 신고에서 빠진 공제도 돌려받을 수 있나요?", "법정신고기한이 지난 뒤 5년 안이라면 경정청구로 바로잡아 달라고 청구할 수 있습니다. 고용·투자 세액공제, 창업감면처럼 요건이 복잡한 항목에서 누락이 생기기 쉬워, 최근 5년 신고서를 함께 검토합니다."),
+    ("개인사업자는 언제 법인전환을 검토하나요?", "소득세율 구간, 사업용 부동산 유무, 가업승계 계획에 따라 달라집니다. 사업용 부동산이 있으면 양도소득세 이월과세와 취득세를 함께 따져야 하고, 이월과세는 신고 절차를 놓치면 적용되지 않을 수 있어 전환 전에 일정을 함께 정합니다."),
+  ],
+ },
+]
+
+
+def page(p):
+    url = f"{BASE}/services/{p['slug']}"
+    who = "".join(f"<li>{w}</li>" for w in p["who"])
+    chk = "".join(f"<li>{c}</li>" for c in p["check"])
+    dl = "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in p["deadlines"])
+    docs = "".join(f"<li>{e(d)}</li>" for d in p["docs"])
+    rel = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in p["related"])
+    faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in p["faq"])
+    others = "".join(f'<a href="/services/{o["slug"]}">{e(o["short"])}</a>' for o in PAGES if o is not p)
+    ld = [
+        {"@context": "https://schema.org", "@type": "Service", "name": p["short"] + " 상담·신고", "serviceType": p["short"],
+         "description": p["desc"], "url": url, "areaServed": ["서울 송파구", "문정동"],
+         "provider": {"@type": "AccountingService", "name": "다송세무회계", "url": BASE + "/", "telephone": "+82-2-2039-0481",
+                      "address": {"@type": "PostalAddress", "streetAddress": "법원로 92 파트너스1, 1동 5층 512호",
+                                  "addressLocality": "송파구", "addressRegion": "서울특별시", "addressCountry": "KR"},
+                      "employee": {"@type": "Person", "name": "송원근", "jobTitle": "세무사"}}},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "다송세무회계", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "업무 분야", "item": BASE + "/#services"},
+            {"@type": "ListItem", "position": 3, "name": p["short"], "item": url}]},
+    ]
+    extra = CSS + "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for x in ld)
+    h = head(p["title"], p["desc"], url, extra).replace('content="article"', 'content="website"')
+    return h + f"""<main class="ck-page">
+  <div class="wrap" style="max-width:820px">
+    <a class="ck-back" href="/#services">업무 분야 전체 보기</a>
+    <p class="ck-meta">송파구 문정동 · 다송세무회계 · {e(p['short'])}</p>
+    <h1>{e(p['h1'])}</h1>
+    <p class="sv-lead">{e(p['lead'])}</p>
+    <div class="sv-card"><h2>이런 분이 상담하러 오십니다</h2><ul>{who}</ul></div>
+    <div class="sv-card"><h2>송원근 세무사가 직접 검토하는 내용</h2><ul>{chk}</ul><p class="law" style="margin-top:12px">{e(p['law'])}</p></div>
+    <div class="sv-card"><h2>신고 기한</h2><table class="sv-table">{dl}</table><p class="law" style="margin-top:10px">{e(p['deadline_law'])}</p></div>
+    <div class="sv-card"><h2>상담은 이렇게 진행합니다</h2><ol>
+      <li>전화·네이버 예약으로 상담 시간을 정합니다.</li>
+      <li>필요한 자료를 카카오톡·이메일·문자로 미리 받아 검토합니다.</li>
+      <li>송원근 세무사가 직접 상담하고, 맡기시면 신고까지 진행합니다.</li></ol>
+      <h2 style="margin-top:18px">미리 준비하시면 좋은 자료</h2><ul>{docs}</ul></div>
+    <div class="sv-card"><h2>관련 계산기·검토 안내</h2><ul class="sv-links">{rel}</ul></div>
+    <div class="sv-card sv-faq"><h2>자주 묻는 질문</h2>{faq}</div>
+    {CTA}
+    <p class="sv-other">다른 업무 보기: {others}<a href="https://blog.naver.com/taxkeun" target="_blank" rel="noopener">세무 칼럼(네이버 블로그)</a></p>
+    <p class="ck-disc">※ {DISC}</p>
+  </div>
+</main>
+""" + FOOT
+
+
+def main():
+    os.makedirs(os.path.join(SITE, "services"), exist_ok=True)
+    for p in PAGES:
+        open(os.path.join(SITE, "services", p["slug"] + ".html"), "w", encoding="utf-8").write(page(p))
+    sm = os.path.join(SITE, "sitemap.xml")
+    t = open(sm, encoding="utf-8").read()
+    t = re.sub(r"\s*<url><loc>https://dasongtax.co.kr/services/[^<]*</loc>.*?</url>", "", t)
+    add = "".join(f"  <url><loc>{BASE}/services/{p['slug']}</loc><lastmod>2026-12-17</lastmod></url>\n" for p in PAGES)
+    t = t.replace("  <url><loc>https://dasongtax.co.kr/yangdo</loc>", add + "  <url><loc>https://dasongtax.co.kr/yangdo</loc>", 1)
+    open(sm, "w", encoding="utf-8").write(t)
+    print(f"built {len(PAGES)} service pages")
+
+
+if __name__ == "__main__":
+    main()
