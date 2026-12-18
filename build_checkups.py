@@ -160,7 +160,7 @@ def list_page(items):
         f'<li><span class="t">{e(i.get("tax"))} · {e(i["date"])}</span><a href="/checkups/{e(i["id"])}">{e(i["title"])}</a>'
         f'<span class="who">{e(" / ".join(i.get("targets", [])[:2]))}</span></li>' for i in items)
     return head("이런 분은 검토해 보세요 | 다송세무회계 송원근 세무사",
-                "양도세·상속증여세·조특법 공제감면·취득세·재산세 등 세법 조문과 판례를 검토해, 받을 수 있는 세금 혜택과 경정청구(환급) 가능성을 대상별로 정리합니다.",
+                "송파구 문정동 다송세무회계 송원근 세무사가 양도세·상속증여세·조특법 공제감면·취득세·재산세 등 세법 조문과 판례를 검토해, 받을 수 있는 세금 혜택과 경정청구(환급) 가능성을 대상별로 정리합니다. 해당되시면 상담에서 직접 확인해 드립니다.",
                 url) + f"""<main class="ck-page">
   <div class="wrap" style="max-width:820px">
     <a class="ck-back" href="/#checkups">홈으로</a>
