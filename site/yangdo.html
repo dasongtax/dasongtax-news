@@ -80,8 +80,9 @@
           <div><dt>지방소득세 (10%)</dt><dd id="o-local">-</dd></div>
           <div class="total"><dt>예상 납부세액</dt><dd id="o-total">-</dd></div>
           <div><dt>신고·납부 기한</dt><dd id="o-due">-</dd></div>
+          <div id="o-warn" hidden style="color:#b42318;font-weight:700">2027년 이후 양도분은 개정 내용이 반영되지 않아 실제 세액과 다를 수 있습니다.</div>
         </dl>
-        <p class="fine">소득세법 제55조·제89조·제95조·제103조·제104조, 시행령 제154조·제155조제1항·제160조·제167조의10 기준의 간이 계산입니다(2026년 10월 현행). 일시적 2주택 외의 비과세 특례(상속주택·동거봉양·혼인 등), 일시적 2주택의 중과 배제 판단, 감면, 상속·증여받은 자산의 취득가액·보유기간 특례, 이월과세, 부담부증여, 중과 제외 주택(지방 저가주택 등), 분양권·입주권은 반영하지 않았습니다. 실제 신고 전에는 꼭 상담으로 확인해 주세요.</p>
+        <p class="fine">소득세법 제55조·제89조·제95조·제103조·제104조, 시행령 제154조·제155조제1항·제160조·제167조의10 기준의 간이 계산입니다(2026년 10월 현행). <b>2027년 이후 양도분은 개정 내용(다주택 중과 한시 완화, 10년 이상 거주 1주택 기본공제 2,500만원, 2028년 장기거주 소득공제 개편)이 반영되지 않았습니다.</b> 일시적 2주택 외의 비과세 특례(상속주택·동거봉양·혼인 등), 일시적 2주택의 중과 배제 판단, 감면, 상속·증여받은 자산의 취득가액·보유기간 특례, 이월과세, 부담부증여, 중과 제외 주택(지방 저가주택 등), 분양권·입주권은 반영하지 않았습니다. 실제 신고 전에는 꼭 상담으로 확인해 주세요.</p>
       </div>
 
     </div>
@@ -128,6 +129,7 @@
       $('c-tmp-wrap').hidden=!(house&&cntNow===2);
       document.querySelectorAll('.tmp-only').forEach(function(e){e.hidden=!(house&&cntNow===2&&$('c-tmp').checked)});
       var out=['o-hold','o-judge','o-gain','o-tgain','o-ltd','o-basic','o-base','o-rate','o-tax','o-local','o-total','o-due'];
+      $('o-warn').hidden=!($('c-sale-d').value>='2027-01-01');
       var ad=$('c-acq-d').value, sd=$('c-sale-d').value, sale=num($('c-sale').value), acq=num($('c-acq').value), exp=num($('c-exp').value);
       var share=Math.min(100,Math.max(0,num($('c-share').value)||0))/100;
       if(!ad||!sd||!sale){out.forEach(function(i){$(i).textContent='-'});return}
