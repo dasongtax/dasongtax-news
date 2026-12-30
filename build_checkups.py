@@ -116,7 +116,7 @@ FOOT = f"""<footer>
 """
 
 CARDS = 9      # 홈 화면 카드 최대 개수
-TOC_MAX = 30   # 카드 아래 목차형 목록 최대 개수(나머지는 전체 보기)
+TOC_MAX = 10
 
 CTA = f"""<div class="ck-cta">
   <a class="btn btn-yellow" href="{BOOKING}" target="_blank" rel="noopener">이 내용 상담 예약하기</a>
